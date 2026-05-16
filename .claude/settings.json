@@ -1,0 +1,22 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash",
+      "Edit",
+      "Write",
+      "Read",
+      "WebFetch",
+      "WebSearch",
+      "Glob",
+      "Grep",
+      "MultiEdit",
+      "NotebookEdit",
+      "Task",
+      "TodoWrite",
+      "PowerShell(npm run dev)",
+      "PowerShell($conns = Get-NetTCPConnection -LocalPort 3000 -State Listen -ErrorAction SilentlyContinue; if \\($conns\\) { $conns | ForEach-Object { try { Stop-Process -Id $_.OwningProcess -Force -ErrorAction Stop; Write-Host \"Killed PID $\\($_.OwningProcess\\)\" } catch {} } })",
+      "PowerShell(Get-ChildItem -Path \"c:\\\\Users\\\\rujal\\\\Downloads\\\\Marketing-Products-main\" -Recurse -ErrorAction SilentlyContinue | Select-Object @{Name=\"Path\";Expression={$_.FullName.Replace\\('c:\\\\Users\\\\rujal\\\\Downloads\\\\Marketing-Products-main\\\\',''\\)}}, PSIsContainer | Sort-Object Path | Format-Table -AutoSize -Wrap)"
+    ],
+    "defaultMode": "bypassPermissions"
+  }
+}

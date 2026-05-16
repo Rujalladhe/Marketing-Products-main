@@ -1,0 +1,137 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,300..900;1,14..32,300..900&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-background: #FFFFFF;
+  --color-surface: #F8FAFC;
+  --color-primary: #5E6AD2;
+  --color-accent: #38BDF8;
+  --color-text-primary: #0F172A;
+  --color-text-secondary: #475569;
+
+  --shadow-premium: 0 4px 20px rgba(0, 0, 0, 0.08);
+  --shadow-lifted: 0 10px 40px rgba(0, 0, 0, 0.12);
+}
+
+/* ── Animation Keyframes ──────────────────────────────── */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(28px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(100%); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to   { opacity: 1; transform: scale(1); }
+}
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+@layer base {
+  html {
+     color-scheme: light;
+     font-size: 16px;
+  }
+  body {
+    background-color: #FFFFFF;
+    color: #0F172A;
+    -webkit-font-smoothing: antialiased;
+    font-family: "Inter", system-ui, -apple-system, sans-serif;
+    line-height: 1.6;
+  }
+
+  h1 { @apply text-4xl md:text-5xl font-bold tracking-tight text-[#0F172A]; }
+  h2 { @apply text-2xl md:text-3xl font-bold tracking-tight text-[#0F172A]; }
+  h3 { @apply text-xl md:text-2xl font-semibold tracking-tight text-[#0F172A]; }
+  h4 { @apply text-lg md:text-xl font-semibold text-[#0F172A]; }
+
+  p { @apply text-base text-[#475569]; }
+}
+
+@layer components {
+  .dashboard-surface {
+    @apply bg-white border border-[#E2E8F0] rounded-[16px] transition-all duration-200 ease-out shadow-sm;
+  }
+
+  .dashboard-surface:hover {
+    @apply translate-y-[-2px] border-[#CBD5E1] shadow-premium;
+  }
+
+  .btn-primary {
+    @apply flex items-center justify-center gap-3 px-6 py-3 rounded-[12px] text-base font-bold transition-all duration-200 ease-out
+           bg-[#5E6AD2] hover:bg-[#4C58B8] text-white shadow-lifted active:scale-95;
+  }
+
+  .btn-secondary {
+    @apply flex items-center justify-center gap-3 px-6 py-3 rounded-[12px] text-base font-bold transition-all duration-200 ease-out
+           bg-white border border-[#E2E8F0] text-[#0F172A] hover:bg-[#F8FAFC] hover:border-[#CBD5E1] shadow-sm active:scale-95;
+  }
+
+  input, textarea, select {
+    @apply bg-white border border-[#E2E8F0] text-[#0F172A] text-base px-4 py-3 rounded-[12px]
+           placeholder:text-[#94A3B8] focus:outline-none focus:ring-2 focus:ring-[#5E6AD2]/20 focus:border-[#5E6AD2] transition-all;
+  }
+
+  .confidence-pill {
+    @apply h-3 bg-[#F1F5F9] rounded-full overflow-hidden flex gap-[3px] p-[3px] border border-[#E2E8F0];
+  }
+
+  .confidence-segment {
+    @apply h-full flex-1 rounded-[2px] bg-[#38BDF8]/10 transition-all duration-700;
+  }
+
+  .confidence-segment.active {
+    @apply bg-[#38BDF8] shadow-[0_0_8px_rgba(56,189,248,0.4)];
+  }
+
+  .label-meta {
+    @apply text-xs font-bold text-[#64748B] uppercase tracking-[0.1em];
+  }
+}
+
+/* ── Utility animation classes ────────────────────────── */
+.animate-fade-in-up {
+  animation: fadeInUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.animate-fade-in {
+  animation: fadeIn 0.5s ease-out both;
+}
+.animate-slide-up {
+  animation: slideUp 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.animate-scale-in {
+  animation: scaleIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.animate-marquee {
+  animation: marquee 28s linear infinite;
+}
+
+/* ── Skeleton Loading Shimmer ──────────────────────────── */
+@keyframes shimmer {
+  0% { background-position: -1000px 0; }
+  100% { background-position: 1000px 0; }
+}
+
+.loader-shimmer {
+  background: linear-gradient(90deg, #F8FAFC 0px, #FFFFFF 50%, #F8FAFC 100%);
+  background-size: 1000px 100%;
+  animation: shimmer 2s infinite linear;
+}
+
+@layer utilities {
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
